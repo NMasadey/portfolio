@@ -1,0 +1,65 @@
+/* 1. COLORS
+   Plum and olive is on. To switch to strawberry matcha, replace the lines inside
+   :root { } with these:
+
+  --page: #fff8f5;
+  --ink: #3a2529;
+  --header: #f7c3ce;
+  --header-text: #3a2529;
+  --accent: #4d6a2d;
+  --highlight: #4d6a2d;
+  --bar: #dc5b76;
+  --line: #c6d4ab;
+*/
+:root {
+  --page: #f8f5ee;         /* cream background */
+  --ink: #2e1a2b;          /* body text */
+  --header: #4b1f42;       /* plum menu bar */
+  --header-text: #ffffff;
+  --accent: #5a6222;       /* olive headings and links */
+  --highlight: #bcc56c;    /* line under the current page */
+  --bar: #4b1f42;          /* bar beside the title */
+  --line: #cfc8b4;         /* thin borders */
+}
+
+/* 2. Text and page background */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 18px/1.6 Georgia, serif;
+}
+h1, h2, h3, .site-name, nav, footer { font-family: Verdana, sans-serif; }
+h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1.5rem; }
+h2 { font-size: 1.2rem; margin: 2.5rem 0 0.5rem; color: var(--accent); }
+h3 { font-size: 1rem; margin: 2rem 0 0.75rem; }
+a { color: var(--accent); }
+
+/* 3. Top bar and menu */
+header { background: var(--header); color: var(--header-text); padding: 1rem 1.5rem; }
+.site-name { margin: 0 0 0.5rem; font-weight: bold; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.85rem; }
+nav a { color: var(--header-text); text-decoration: none; padding: 0.25rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current] { border-bottom-color: var(--highlight); }
+
+/* 4. Main column */
+main { max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; min-height: 75vh; }
+.cover { border-left: 6px solid var(--bar); padding-left: 1.5rem; margin-top: 4rem; }
+.cover h1 { font-size: 2.6rem; }
+.author { font-size: 1.5rem; }
+
+/* 5. Embedded work */
+iframe, img { display: block; width: 100%; border: 1px solid var(--line); background: white; }
+.document { height: 900px; }
+.video { aspect-ratio: 16 / 9; }
+
+/* 6. Yellow reminders: none should be left when you submit */
+.todo { background: #ffe58a; padding: 0.75rem 1rem; }
+
+footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8rem; }
+
+@media (max-width: 600px) {
+  .cover h1 { font-size: 1.9rem; }
+  .document { height: 520px; }
+}
